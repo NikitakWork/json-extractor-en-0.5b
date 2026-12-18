@@ -65,7 +65,7 @@ The evaluated test set is committed as `data/en/test_full.jsonl`. The script sam
 
 ## Files
 
-- Weights: see the **Releases** page (LoRA adapter and GGUF Q8_0 of the fine-tuned and base models).
+- Weights: see the **Releases** page: the LoRA adapter (`adapters.safetensors` + `adapter_config.json`) and the fine-tuned model as GGUF Q8_0. The base model is the unmodified upstream checkpoint.
 - `results/base.json`, `results/finetuned.json` – full benchmark output, including a few raw model outputs.
 
 ## Limitations
