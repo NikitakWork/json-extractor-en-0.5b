@@ -1,0 +1,72 @@
+{
+ "gguf": "base_en_q8.gguf",
+ "metrics": {
+  "paraloq_heldout": {
+   "n": 50,
+   "valid_json": 0.22,
+   "field_f1": 0.1534,
+   "precision": 0.1571,
+   "recall": 0.15,
+   "exact_match": 0.0
+  },
+  "ALL": {
+   "n": 270,
+   "valid_json": 0.7704,
+   "field_f1": 0.4254,
+   "precision": 0.4292,
+   "recall": 0.4217,
+   "exact_match": 0.0074
+  },
+  "liquid_test": {
+   "n": 120,
+   "valid_json": 0.8667,
+   "field_f1": 0.5457,
+   "precision": 0.556,
+   "recall": 0.5358,
+   "exact_match": 0.0083
+  },
+  "liquid_test_unseen": {
+   "n": 100,
+   "valid_json": 0.93,
+   "field_f1": 0.5557,
+   "precision": 0.5458,
+   "recall": 0.5659,
+   "exact_match": 0.01
+  }
+ },
+ "wall_s": 531.2,
+ "gen_tok_per_s_mean": 54.0,
+ "mean_latency_s": 3.93,
+ "samples": [
+  {
+   "src": "paraloq_heldout",
+   "pred": "{\n  \"name\": \"Acme Corporation\",\n  \"reportingPeriod\": {\n    \"startDate\": \"2021-01-01\",\n    \"endDate\": null\n  },\n  \"introduction\": {\n    \"$ref\": \"#/definitions/introduction\"\n  },\n  \"governanceAndStrategy\": {\n    \"$ref\": \"#/definitions/governanceAndStrategy\"\n  },\n  \"materialTopics\": [\n    {\n      \"$ref\": \"#/definitions/materialTopics\"\n    }\n  ],\n  \"targetsAndPerformance\": {\n    \"$ref\": \"#/definitions/targetsAndPerformance\"\n  },\n  \"stakeholderEngagement\": {\n    \"$ref\": \"#/definitions/stakeholderEngagement\"\n  },\n  \"assurance\": {\n    \"$ref\": \"#/definitions/assurance\"\n  },\n  \"performanceData\": {\n    ",
+   "gold": "{\"name\":\"Sustainability Report 2022\",\"reportingPeriod\":{\"startDate\":\"2022-01-01\",\"endDate\":\"2022-12-31\"},\"introduction\":{\"title\":\"Introduction\",\"content\":\"Welcome to our annual sustainability report. This report provides a comprehensive overview of our company's environmental, social, and governance (ESG) performance in 2022.\",\"formatting\":{\"font\":\"Arial\",\"fontSize\":12,\"color\":\"#000000\"}},\"governanceAndStrategy\":{\"title\":\"Governance and Strategy\",\"content\":\"Our company is committed to sustainability at all levels of our organization. Our board of directors has oversight of our ESG performance,"
+  },
+  {
+   "src": "paraloq_heldout",
+   "pred": "```json\n{\n  \"policyName\": \"Environmental Sustainability Policy\",\n  \"policyStatement\": \"The Company is committed to reducing its environmental impact and promoting sustainability through responsible practices.\",\n  \"policyGoals\": {\n    \"reduce greenhouse gas emissions\": 20,\n    \"conserve energy\": 15,\n    \"reduce water usage\": 10,\n    \"minimize waste generation\": 5\n  },\n  \"policyTargets\": [\n    {\"emissions\": 10000, \"targetValue\": null, \"targetYear\": null},\n    {\"energy\": 5000, \"targetValue\": null, \"targetYear\": null},\n    {\"water\": 2000, \"targetValue\": null, \"targetYear\": null},\n    {\"waste\": 100",
+   "gold": "{\"policyName\":\"Environmental Sustainability Policy\",\"policyStatement\":\"Our company is committed to reducing our environmental impact and promoting sustainability through responsible practices.\",\"policyGoals\":[\"Reduce greenhouse gas emissions by 20% by 2030.\",\"Conserve energy by 15% by 2025.\",\"Reduce water usage by 10% by 2027.\",\"Minimize waste generation by 5% by 2028.\"],\"policyTargets\":[{\"targetType\":\"emissions\",\"targetValue\":10000,\"targetYear\":2030},{\"targetType\":\"energy\",\"targetValue\":5000,\"targetYear\":2025},{\"targetType\":\"water\",\"targetValue\":2000,\"targetYear\":2027},{\"targetType\":\"waste\",\""
+  },
+  {
+   "src": "paraloq_heldout",
+   "pred": "```json\n{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"$defs\": {\n    \"Author\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"name\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 100},\n        \"birthYear\": {\"type\": \"integer\", \"minimum\": 1000, \"maximum\": 2023},\n        \"books\": {\"type\": \"array\", \"items\": {\"$ref\": \"#/definitions/Book\"}}\n      },\n      \"required\": [\"name\"]\n    },\n    \"Book\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"title\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 200},\n        \"publicationYear\": {\"type\": \"integer\", \"minimum\": 1000,",
+   "gold": "{\"author\":{\"name\":\"Jane Austen\",\"birthYear\":1775,\"books\":[{\"title\":\"Sense and Sensibility\",\"publicationYear\":1811,\"genres\":[\"Romance\",\"Fiction\"]},{\"title\":\"Pride and Prejudice\",\"publicationYear\":1813,\"genres\":[\"Romance\",\"Fiction\"]},{\"title\":\"Mansfield Park\",\"publicationYear\":1814,\"genres\":[\"Romance\",\"Fiction\"]},{\"title\":\"Emma\",\"publicationYear\":1815,\"genres\":[\"Romance\",\"Fiction\"]},{\"title\":\"Northanger Abbey\",\"publicationYear\":1817,\"genres\":[\"Romance\",\"Fiction\"]},{\"title\":\"Persuasion\",\"publicationYear\":1817,\"genres\":[\"Romance\",\"Fiction\"]}]},\"bibliography\":[{\"title\":\"Sense and Sensibility\",\"publ"
+  },
+  {
+   "src": "paraloq_heldout",
+   "pred": "```json\n{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"$defs\": {\n    \"BackupPlan\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"name\": {\"type\": \"string\"},\n        \"description\": {\"type\": \"string\", \"default\": null},\n        \"backupFrequency\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 365},\n        \"backupRetention\": {\"type\": \"integer\", \"minimum\": 1},\n        \"encryption\": {\"type\": \"string\", \"enum\": [\"none\", \"aes-128\", \"aes-256\"]},\n        \"backupSchedule\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"start\": {\"type\": \"string\", \"format\": \"date",
+   "gold": "{\"name\":\"My Backup Plan\",\"description\":\"This is my daily backup plan.\",\"backupFrequency\":1,\"backupRetention\":30,\"encryption\":\"aes-128\",\"backupSchedule\":{\"start\":\"2023-03-08T18:00:00Z\",\"repeat\":\"daily\"},\"backupScope\":[\"/home\",\"/var/log\"],\"backupDestination\":{\"type\":\"local\",\"name\":\"My Local Backup\",\"path\":\"/mnt/backup\"}}"
+  },
+  {
+   "src": "paraloq_heldout",
+   "pred": "```json\n{\n  \"$ref\": \"#\"\n}\n```",
+   "gold": "{\"product\":{\"id\":\"prod_123\",\"name\":\"Awesome Product\",\"description\":\"This is an awesome product that you should definitely buy.\",\"price\":19.99,\"image\":\"https://example.com/product_image.jpg\",\"category\":\"Electronics\",\"tags\":[\"electronics\",\"gadgets\",\"must-have\"]},\"recommendations\":[{\"productId\":\"prod_123\",\"reason\":\"This product is highly rated by other customers.\",\"score\":0.8,\"timestamp\":\"2023-03-08T18:30:00Z\"},{\"productId\":\"prod_123\",\"reason\":\"You have previously viewed this product.\",\"score\":0.6,\"timestamp\":\"2023-03-07T12:00:00Z\"}]}"
+  },
+  {
+   "src": "paraloq_heldout",
+   "pred": "{\n  \"header\": {\n    \"$ref\": \"#/definitions/Passenger\"\n  },\n  \"flights\": [\n    {\n      \"$ref\": \"#/definitions/Flight\"\n    }\n  ],\n  \"notes\": null\n}",
+   "gold": "{\"header\":{\"passenger\":{\"name\":\"Aiden Smith\",\"passportNumber\":\"G45678912\"},\"flightNumber\":\"BA1234\",\"seatNumber\":\"12A\",\"boardingTime\":\"15:30\"},\"flights\":[{\"number\":\"BA1234\",\"departureAirport\":\"LHR\",\"arrivalAirport\":\"JFK\",\"departureTime\":\"16:00\",\"arrivalTime\":\"20:00\"},{\"number\":\"BA5678\",\"departureAirport\":\"JFK\",\"arrivalAirport\":\"LAX\",\"departureTime\":\"21:00\",\"arrivalTime\":\"00:00\"}],\"notes\":\"Please proceed to Gate 25 for boarding.\"}"
+  }
+ ]
+}
